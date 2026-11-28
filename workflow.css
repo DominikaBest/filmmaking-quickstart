@@ -18,7 +18,8 @@
 @media print{#frame-pairs{display:none}#director-gallery figure[hidden]{display:block!important}}
 @media screen and (min-width:700px){
  body:has(#palette.active){height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
- body:has(#palette.active) main{min-height:0;width:100%;padding:8px 22px 0}
+ body:has(#palette.active) main{height:100%;margin:0;min-height:0;width:100%;padding:8px 22px 0}
+ body:has(#palette.active)>.pager{margin:0;width:100%}
  #palette.active{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
  #palette>.heading{display:none}
  #palette .subtabs{margin:0;gap:3px}
