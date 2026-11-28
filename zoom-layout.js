@@ -16,8 +16,16 @@ const planImages=['S02','S06','S01','S09','S05','S10','S11','S11A-pen-v01','S12'
 [...document.querySelectorAll('#timeline>div')].forEach((card,i)=>{
  const img=document.createElement('img');img.src=`assets/classroom-build/${planImages[i]}.png`;img.alt=card.querySelector('b').textContent+' · reference start image';card.querySelector('span').after(img);
 });
+// Shot-specific focus points: keep the performance, not the central architecture.
+const planCropX=[54,25,12,47,35,51,91,74,10];
+const finalCropX={S01:12,S04:17,S05:30,S07:92,S08:37,S09:45,S10:50,S11A:80,S11:100,S11B:50,S12:10};
 function rhythmTimeline(timeline){
  timeline.classList.add('rhythm-timeline');
+ [...timeline.children].forEach((card,i)=>{
+  const img=card.querySelector('img');if(!img)return;
+  const x=timeline.id==='timeline'?planCropX[i]:finalCropX[card.querySelector('span').textContent];
+  img.style.objectPosition=`${x??50}% 50%`;
+ });
  const key=document.createElement('p');key.className='rhythm-key';key.textContent='Block width = time in the edit · images are cropped to show the rhythm.';
  return [timeline,key];
 }

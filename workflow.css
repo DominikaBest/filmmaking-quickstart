@@ -106,3 +106,6 @@
 .rhythm-timeline b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible}
 .rhythm-timeline small{align-self:end}.rhythm-key{font-size:12px;color:var(--muted);margin:4px 0}
 @media(max-width:699px){.rhythm-timeline{min-height:320px}.rhythm-timeline>div{min-width:0}.rhythm-timeline b{font-size:10px}}
+
+/* A shallower image strip reveals gestures and shared glances within narrow timed blocks. */
+.rhythm-timeline>div{grid-template-rows:28px clamp(110px,18dvh,155px) minmax(70px,1fr) 30px}
