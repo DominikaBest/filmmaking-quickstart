@@ -43,9 +43,27 @@ const shotDirections={
  '11B':['▣ HOLD','Locked medium close-up two-shot, shallow focus; Cassius frame left, Linney frame right.','He turns to her with a small warm smile; she glances up, then drops her eyes to her book, almost smiling.'],
  '12':['▣ HOLD','Locked wide; keep the rejected chair visible.','Vivienne glares at them. Linney looks up and smiles at Cassius; he smiles back. Vivienne’s hand leaves the chair and she looks away.']
 };
+// Audience response: one feeling and the visible choice that earns it.
+const shotFeelings={
+ '01':['Isolation + discomfort','The wide holds Linney apart while everyone can hear the insult.'],
+ '02':['Curiosity','The centered doorway makes us watch his arrival.'],
+ '03':['Curiosity','The close-up lets us search his unreadable face.'],
+ '04':['Anticipation','Their whispers show us why his attention matters.'],
+ '05':['Anticipation','Her hand on the empty chair makes her expectation visible.'],
+ '07':['Vulnerability','The close-up catches the glance she tries to hide.'],
+ '08':['Discomfort','Holding on her smile makes the cruelty deliberate.'],
+ '08-END':['Isolation','The whip lands on Linney, then holds us with her hurt.'],
+ '09':['Hope','His small change of expression tells us he noticed.'],
+ '10':['Anticipation','Both empty chairs stay visible while he chooses.'],
+ '11':['Relief','The held wide lets us see him take Linney’s side.'],
+ '11A':['Anticipation','The tiny stopped movement makes her nerves visible.'],
+ '11B':['Tenderness','The shared close frame lets us feel their connection.'],
+ '12':['Relief + satisfaction','The empty chair makes Vivienne’s rejection visible.']
+};
+function audienceFeeling(id){const [emotion,reason]=shotFeelings[id];return `<div class="blocking-row audience-row"><b>AUDIENCE<br>FEELS</b><span><strong>${esc(emotion)}</strong> · ${esc(reason)}</span></div>`}
 function classroomCard(s,i,direct=false){
  const number=s[4]||String(i+1).padStart(2,'0');const direction=shotDirections[number];
- const caption=direct?`<div class="blocking-row"><b>CAMERA</b><span>${esc(direction[1])}</span></div><div class="blocking-row"><b>ACTORS</b><span>${esc(direction[2])}</span></div>`:`<b>${esc(s[1])}</b><p>${esc(s[2])}</p>`;
+ const caption=direct?`${audienceFeeling(number)}<div class="blocking-row"><b>CAMERA</b><span>${esc(direction[1])}</span></div><div class="blocking-row"><b>ACTORS</b><span>${esc(direction[2])}</span></div>`:`<b>${esc(s[1])}</b><p>${esc(s[2])}</p>`;
  return `<article class="classroom-card"><h3>${number} · ${esc(s[0])}${direct?`<span class="move-badge">${esc(direction[0])}</span>`:''}</h3><img src="${shotImage(number)}" alt="${esc(s[0])}"/><div class="classroom-geometry">${classroomSketch(s[3])}<small>Simplified staging</small></div><div class="classroom-caption">${caption}<a href="classroom-shot-${number}.html">References & full prompt ↗</a></div></article>`
 }
 let classroomPair=0;
@@ -64,7 +82,7 @@ function renderPan08(){
  const root=$('#direct');
  root.querySelectorAll('[data-classroom-pair]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false')});
  root.querySelector('[data-pan-08]').classList.add('active');root.querySelector('[data-pan-08]').setAttribute('aria-pressed','true');
- root.querySelector('.classroom-grid').innerHTML=[['START · Vivienne','S08.png','offer','Hold while Vivienne delivers the put-down.','Vivienne looks across at Linney; her hand stays on the chair.','08'],['END · Linney','S08-whip-END.png','linney','Whip pan right and snap onto Linney; hold.','Linney keeps her eyes down; her thumb presses the page flat.','08-END']].map(([title,image,diagram,camera,actors,id])=>`<div><article class="classroom-card"><h3>${title}<span class="move-badge">→ WHIP PAN</span></h3><img src="assets/classroom-build/${image}" alt="${title} pan reference"><div class="classroom-geometry">${classroomSketch(diagram)}<small>Simplified staging</small></div><div class="classroom-caption"><div class="blocking-row"><b>CAMERA</b><span>${camera}</span></div><div class="blocking-row"><b>ACTORS</b><span>${actors}</span></div><a href="classroom-shot-${id}.html">References & full prompt ↗</a></div></article></div>`).join('');
+ root.querySelector('.classroom-grid').innerHTML=[['START · Vivienne','S08.png','offer','Hold while Vivienne delivers the put-down.','Vivienne looks across at Linney; her hand stays on the chair.','08'],['END · Linney','S08-whip-END.png','linney','Whip pan right and snap onto Linney; hold.','Linney keeps her eyes down; her thumb presses the page flat.','08-END']].map(([title,image,diagram,camera,actors,id])=>`<div><article class="classroom-card"><h3>${title}<span class="move-badge">→ WHIP PAN</span></h3><img src="assets/classroom-build/${image}" alt="${title} pan reference"><div class="classroom-geometry">${classroomSketch(diagram)}<small>Simplified staging</small></div><div class="classroom-caption">${audienceFeeling(id)}<div class="blocking-row"><b>CAMERA</b><span>${camera}</span></div><div class="blocking-row"><b>ACTORS</b><span>${actors}</span></div><a href="classroom-shot-${id}.html">References & full prompt ↗</a></div></article></div>`).join('');
  root.querySelector('.classroom-controls').innerHTML='<button data-pan-back>← Shot list</button><span>ONE SHOT · START → WHIP PAN → END · Seedance 2.5 · the blur hides the middle</span><button data-pan-forward>Next: he hears →</button>';
  root.querySelector('[data-pan-back]').onclick=()=>renderClassroomPair(3);
  root.querySelector('[data-pan-forward]').onclick=()=>renderClassroomPair(3);
