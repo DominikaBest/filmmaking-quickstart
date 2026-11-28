@@ -96,3 +96,13 @@
 .sound-label b{font-size:14px}.sound-label{display:flex;align-items:center}.sound-source-notes{columns:2;column-gap:30px}.sound-source-notes p{break-inside:avoid;font-size:14px;margin:0 0 18px}.sound-source-notes b{color:var(--accent)}
 .image-timeline>div{grid-template-columns:minmax(0,1fr);justify-content:stretch;background:var(--card)!important}.image-timeline img{width:100%;object-position:center}.image-timeline span{color:var(--accent)}
 @media screen and (min-width:1000px){#scene.active.zoom-deck{display:flex}#scene .split{flex:1;min-height:0}#scene .question-list{align-self:center}#scene .feeling-view{align-items:stretch}#scene .emotion-art{display:flex;flex-direction:column;min-height:0}#scene .emotion-art img{flex:1;min-height:0;height:0;object-fit:contain}#scene .emotion-art svg{height:65px;flex:none}#scene .feeling-view .audience-feelings{align-self:center}#scene .feeling-view h2{font-size:21px}#scene .feeling-view .feeling-beats p{font-size:17px;margin:12px 0}#scene .feeling-view small{font-size:14px}}
+
+/* Duration, not image aspect ratio, controls each edit block's width. */
+.rhythm-timeline{display:flex;gap:4px;margin:12px 0 0;min-height:0;flex:1;align-items:stretch}
+.rhythm-timeline>div{flex-basis:0!important;min-width:0;padding:0;overflow:hidden;display:grid;grid-template-rows:28px minmax(0,1fr) 100px 30px;justify-content:stretch;background:#35473f}
+.rhythm-timeline>div:nth-child(3n){background:#684d40}
+.rhythm-timeline img,.rhythm-timeline .black-frame{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center;aspect-ratio:auto}
+.rhythm-timeline span,.rhythm-timeline b,.rhythm-timeline small{padding:5px;font-size:12px;line-height:1.2}
+.rhythm-timeline b{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;overflow:visible}
+.rhythm-timeline small{align-self:end}.rhythm-key{font-size:12px;color:var(--muted);margin:4px 0}
+@media(max-width:699px){.rhythm-timeline{min-height:320px}.rhythm-timeline>div{min-width:0}.rhythm-timeline b{font-size:10px}}

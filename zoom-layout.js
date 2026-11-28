@@ -16,18 +16,18 @@ const planImages=['S02','S06','S01','S09','S05','S10','S11','S11A-pen-v01','S12'
 [...document.querySelectorAll('#timeline>div')].forEach((card,i)=>{
  const img=document.createElement('img');img.src=`assets/classroom-build/${planImages[i]}.png`;img.alt=card.querySelector('b').textContent+' · reference start image';card.querySelector('span').after(img);
 });
-function splitTimeline(timeline){
- const cards=[...timeline.children], halves=[];
- for(let i=0;i<cards.length;i+=6){const grid=document.createElement('div');grid.className='timeline image-timeline';cards.slice(i,i+6).forEach(c=>grid.append(c));halves.push(grid)}
- timeline.remove();return halves;
+function rhythmTimeline(timeline){
+ timeline.classList.add('rhythm-timeline');
+ const key=document.createElement('p');key.className='rhythm-key';key.textContent='Block width = time in the edit · images are cropped to show the rhythm.';
+ return [timeline,key];
 }
-const edit=document.querySelector('#edit'), editHeading=edit.querySelector('.heading'), plan=splitTimeline(document.querySelector('#timeline'));
+const edit=document.querySelector('#edit'), editHeading=edit.querySelector('.heading'), plan=rhythmTimeline(document.querySelector('#timeline'));
 const finalRoot=document.querySelector('#final-cut');
-presentationPages(edit,[['Plan · 1–6',[editHeading,plan[0]]],['Plan · 7–9',[editHeading.cloneNode(true),plan[1]]],['Editing principles',[edit.querySelector('.three'),edit.querySelector('.banner'),edit.querySelector('.result')]],['The finished edit',[finalRoot]]],'Edit pages');
+presentationPages(edit,[['Planned rhythm',[editHeading,...plan]],['Editing principles',[edit.querySelector('.three'),edit.querySelector('.banner'),edit.querySelector('.result')]],['The finished edit',[finalRoot]]],'Edit pages');
 window.setupFinalPages=()=>{
- const root=document.querySelector('#final-cut'), heading=root.querySelector('.heading'), timelines=splitTimeline(root.querySelector('.final-timeline'));
+ const root=document.querySelector('#final-cut'), heading=root.querySelector('.heading'), timelines=rhythmTimeline(root.querySelector('.final-timeline'));
  const layout=root.querySelector('.final-cut-layout'),figure=layout.querySelector('figure'),notes=layout.querySelector('.final-cut-notes'),list=notes.querySelector('ol');layout.remove();
- presentationPages(root,[['Cut · 1–6',[heading,timelines[0]]],['Cut · 7–12',[heading.cloneNode(true),timelines[1]]],['Watch versions',[figure]],['What changed',[notes]],['Shot timings',[list]]],'Final cut pages');
+ presentationPages(root,[['Final rhythm',[heading,...timelines]],['Watch versions',[figure]],['What changed',[notes]],['Shot timings',[list]]],'Final cut pages');
 };window.setupFinalPages();
 const sound=document.querySelector('#sound'), sf=document.querySelector('#sound-final');
 const sh=sf.querySelector('.heading'),map=sf.querySelector('.sound-map'),player=sf.querySelector('.sound-player'),rules=sf.querySelector('.final-cut-notes');
