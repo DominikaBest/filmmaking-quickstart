@@ -63,7 +63,7 @@ const shotFeelings={
 function audienceFeeling(id){const [emotion,reason]=shotFeelings[id];return `<div class="blocking-row audience-row"><b>AUDIENCE<br>FEELS</b><span><strong>${esc(emotion)}</strong> · ${esc(reason)}</span></div>`}
 function classroomCard(s,i,direct=false){
  const number=s[4]||String(i+1).padStart(2,'0');const direction=shotDirections[number];
- const caption=direct?`${audienceFeeling(number)}<div class="blocking-row"><b>CAMERA</b><span>${esc(direction[1])}</span></div><div class="blocking-row"><b>ACTORS</b><span>${esc(direction[2])}</span></div>`:`<b>${esc(s[1])}</b><p>${esc(s[2])}</p>`;
+ const caption=direct?`${audienceFeeling(number)}<div class="blocking-row"><b>CAMERA</b><span>${esc(direction[1])}</span></div><div class="blocking-row"><b>ACTORS</b><span>${esc(direction[2])}</span></div>`:`<div class="storyboard-emotion"><span>AUDIENCE FEELS</span> ${esc(shotFeelings[number][0])}</div><b>${esc(s[1])}</b><p>${esc(s[2])}</p>`;
  return `<article class="classroom-card"><h3>${number} · ${esc(s[0])}${direct?`<span class="move-badge">${esc(direction[0])}</span>`:''}</h3><img src="${shotImage(number)}" alt="${esc(s[0])}"/><div class="classroom-geometry">${classroomSketch(s[3])}<small>Simplified staging</small></div><div class="classroom-caption">${caption}<a href="classroom-shot-${number}.html">References & full prompt ↗</a></div></article>`
 }
 let classroomPair=0;
