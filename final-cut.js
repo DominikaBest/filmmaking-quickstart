@@ -31,10 +31,11 @@ function renderFinalCut(v=cutVersions.length-1){
  const total=finalCut.reduce((a,s)=>a+s[2],0);
  const [file,label,note]=cutVersions[v];
  root.innerHTML=`<div class="heading"><span>WHAT THE EDIT BECAME · v1 → v13</span><h2>The plan above was 3-second beats. <em>The cut found its own rhythm.</em></h2><p>Final cut · ${finalCut.length-1} shots · ${total.toFixed(1)} s · measured from the v13 render.</p></div>
-<div class="timeline final-timeline">${finalCut.map(([id,t,d])=>`<div style="flex:${d}" title="${esc(t)}"><span>${id}</span><b>${esc(t)}</b><small>${d.toFixed(1)}s</small></div>`).join('')}</div>
+<div class="timeline final-timeline">${finalCut.map(([id,t,d])=>`<div style="flex:${d}" title="${esc(t)}"><span>${id}</span>${id!=='■'?`<img src="assets/final-cut/start-frames/${id}.jpg" alt="${esc(t)} · start of final cut shot">`:`<div class="black-frame" aria-label="Black frame"></div>`}<b>${esc(t)}</b><small>${d.toFixed(1)}s</small></div>`).join('')}</div>
 <div class="final-cut-layout"><figure><figcaption>${esc(label)} · ${esc(note)}</figcaption><video controls playsinline preload="metadata" poster="assets/final-cut/poster.jpg"><source src="assets/final-cut/${file}" type="video/mp4"></video><div class="clip-tabs">${cutVersions.map((c,j)=>`<button data-cut-version="${j}" class="${j===v?'active':''}" aria-pressed="${j===v}">${esc(c[1])}</button>`).join('')}</div></figure>
 <div class="final-cut-notes"><h3>What changed from the plan</h3><ul><li><b>S02 and S03 came out.</b> S02 repeats S01’s frontal wide (a jump cut), and S05 take 3 shows him walking in anyway. S03 was sped up in v12, then cut in v13.</li><li><b>S11A moved before S11.</b> Her page stops as he comes toward her, not after he sits.</li><li><b>S11B was added</b> after the first assembly, so the jump from the wide lands in a two-shot.</li><li><b>Short beats got shorter:</b> S09 and S10 play under 2 s; the reactions carry them.</li><li><b>Sound did the rest:</b> whispers built under the room, music returns after the whip and reprises over black.</li></ul>
 <ol class="final-shotlist">${finalCut.map(([id,t,d,n])=>`<li><b>${id} · ${d.toFixed(1)}s</b> ${esc(n)}</li>`).join('')}</ol></div></div>`;
+ window.setupFinalPages?.();
  root.querySelectorAll('[data-cut-version]').forEach(b=>b.onclick=()=>renderFinalCut(+b.dataset.cutVersion));
 }
 renderFinalCut();
@@ -55,10 +56,10 @@ function renderSoundFinal(){
  const bar=(a,b,label,file)=>`<button class="sound-seg" style="left:${a/T*100}%;width:${(b-a)/T*100}%" ${file?`data-sound="${file}"`:'disabled'} title="${esc(label)} · ${a.toFixed(1)}–${b.toFixed(1)} s">${esc(label)}</button>`;
  root.innerHTML=`<div class="heading"><span>WHAT WE ACTUALLY USED · FINAL RESOLVE TIMELINE</span><h2>Seven tracks. <em>Each one has a job.</em></h2><p>Read from the v13 timeline in DaVinci Resolve. Click a bar to hear that sound on its own.</p></div>
 <div class="sound-map"><div class="sound-ruler">${[0,5,10,15,20,25,30,35].map(t=>`<span style="left:${t/T*100}%">${t}s</span>`).join('')}</div>${soundTracks.map(([id,name,note,segs,file])=>`<div class="sound-row"><div class="sound-label"><b>${id} · ${esc(name)}</b><small>${esc(note)}</small></div><div class="sound-lane">${segs.map(([a,b,l,f])=>bar(a,b,l,f||file)).join('')}</div></div>`).join('')}</div>
-<div class="sound-player"><audio id="sound-preview" controls preload="none"></audio><span id="sound-now">Pick a bar to solo a layer · or play the <button data-sound="final_mix">final mix</button></span></div>
+<div class="sound-player"><audio id="sound-preview" controls preload="none"></audio><span id="sound-now">Pick a bar to solo a layer</span><button data-sound="final_mix">Final mix</button></div>
 <div class="final-cut-notes"><h3>The mix rules we followed</h3><ul><li><b>No music under dialogue.</b> The music enters after “Who let the charity case in?” and drops out before “Don’t look so hopeful…”, so nothing has to duck.</li><li><b>Room tone never stops.</b> AI clips jump about 10 dB from shot to shot; one bed underneath hides the joins.</li><li><b>Sound tells you what the picture doesn’t:</b> the door is heard, not shown.</li><li><b>Effects sit about 8 dB under the music;</b> the whole mix lands at −14 LUFS for social.</li><li><b>Music on its own track</b> (Suno), effects from a licensed library (Epidemic Sound), never baked-in generator music.</li></ul></div>`;
  const au=root.querySelector('#sound-preview');
- root.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{au.src=`assets/final-cut/sound/${b.dataset.sound}.mp3`;au.play();root.querySelector('#sound-now').textContent='Playing: '+(b.title||'final mix');});
+ root.querySelectorAll('[data-sound]').forEach(b=>b.onclick=()=>{au.src=`assets/final-cut/sound/${b.dataset.sound}.mp3`;au.play();document.querySelector('#sound-now').textContent='Playing: '+(b.title||'final mix');});
 }
 renderSoundFinal();
 window.addEventListener('hashchange',()=>{if(location.hash!=='#sound')$('#sound-preview')?.pause()});
