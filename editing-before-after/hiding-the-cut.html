@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiding the cut | Before and After Edits</title>
+<meta name="claude:search" content="A class page showing how an editor hides a scene transition with sound and movement: a film clip and two annotated timeline breakdowns.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{ /* one dark screening-room world; pairs sit in rows, the job colours carry the guide's three jobs */
+ --bg:#14171c; --panel:#1d2229; --line:#2e3640; --ink:#e9ecef; --mute:#9aa5b1; --accent:#f0b35a;
+ --ai:#5fbf8f; --flag:#e3c24f; --you:#6ea8e6; --bad:#e0705f; --good:#5fbf8f;
+ --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif; color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body)}
+main,.top{max-width:1500px;margin:0 auto;padding:0 clamp(16px,3vw,40px)} h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:var(--accent)} code{font:500 12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);display:block;margin-top:6px;overflow-wrap:anywhere}
+.top{padding-top:36px;padding-bottom:8px} .top h1{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.01em} .top p{max-width:68ch;color:var(--mute);margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px} .job{display:inline-block;padding:3px 10px;border-radius:999px;font:600 13px/1.5 var(--body);border:1px solid currentColor}
+.j-ai{color:var(--ai)} .j-flag{color:var(--flag)} .j-you{color:var(--you)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:22px}
+nav div{max-width:1500px;margin:0 auto;padding:10px clamp(16px,3vw,40px);display:flex;gap:6px 18px;flex-wrap:wrap} nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px} nav a:hover,nav a:focus-visible{color:var(--accent)}
+section{padding:34px 0 6px} section>h2{font-size:26px} section>h2 small{font:600 14px var(--body);color:var(--accent);display:block;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.pair{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:18px} .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap} .tips{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.pair h3{font-size:22px;margin-top:10px} .why{max-width:72ch;color:var(--mute);margin:6px 0 0}
+.sides{display:grid;gap:16px;margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr))} .sides.n3{grid-template-columns:repeat(3,minmax(0,1fr))} .sides.n1{grid-template-columns:minmax(0,900px)}
+@media (max-width:900px){.sides,.sides.n3{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;min-width:0} video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;display:block} figure.playing video{outline:2px solid var(--accent);outline-offset:2px}
+.tag{display:flex;gap:10px;align-items:baseline;margin-bottom:8px;font-weight:600} .tag b{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:#14171c}
+.bad .tag b{background:var(--bad)} .mid .tag b{background:var(--flag)} .good .tag b{background:var(--good)} .plain .tag b{background:var(--mute)}
+figcaption{margin-top:8px;font-size:15.5px} .look{color:var(--accent);font-weight:600;margin-right:4px}
+.row{margin-top:14px} button{font:600 15px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer} button:hover{border-color:var(--accent)} button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.flags{display:grid;gap:10px 28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin:16px 0 0;padding:0;list-style:none} .flags li{border-left:3px solid var(--flag);padding-left:12px} .flags b{display:block}
+p.pages{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px!important;font-weight:600;font-size:15px} p.pages a{color:var(--mute);text-decoration:none} p.pages a[aria-current]{color:var(--accent)} p.pages a:hover{color:var(--ink)}
+footer{color:var(--mute);font-size:14.5px;padding:30px 0 50px;max-width:75ch}
+.page section{max-width:1100px} .shot{margin-top:22px} .shot img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+.shot figcaption{color:var(--mute);max-width:80ch} .shot figcaption b{color:var(--ink)} .note{color:var(--mute);max-width:70ch}
+</style></head><body>
+<div class="top"><p class="pages"><a href="./">Before and After Edits</a><a aria-current="page" href="hiding-the-cut.html">Hiding the cut</a><a href="180-rule.html">The 180 rule</a></p><h1>Hiding the cut</h1>
+<p>A scene change that the audience barely notices. Sound from the next scene arrives before the picture does, a quick look starts the hard cut, and movement plus a sound effect cover the jump.</p></div>
+<main class="page">
+
+<section><article class="pair"><header><h3>The clip</h3><p class="why">Watch it once for the story, then again with your eyes closed and only listen to how the sound changes before the cut.</p></header>
+<div class="sides n1"><figure class="side plain"><div class="tag"><b>Scene transition</b><span>Hiding the cut</span></div><video controls preload="metadata" playsinline src="media/hiding-the-cut.mp4"></video></figure></div></article>
+<figure class="shot"><img src="media/hiding-the-cut_1_before-the-cut.jpg" width="2868" height="1320" loading="lazy" alt="Annotated timeline at the cut point: background ambience and a musical drone fade out, new ambience and lively music from the next scene fade in underneath, and a quick eye movement starts the hard cut.">
+<figcaption><b>Before the cut.</b> The first scene's ambience and musical drone fade down while the next scene's ambience and livelier music are already coming in underneath. A quick eye movement is the moment the picture cuts.</figcaption></figure>
+<figure class="shot"><img src="media/hiding-the-cut_2_after-the-cut.jpg" width="2868" height="1320" loading="lazy" alt="Annotated timeline just after the cut: on-screen movement hides the cut, a punch sound effect accents it, and the song's lyrics start to define the new scene.">
+<figcaption><b>After the cut.</b> Movement in the new shot hides the jump, a punch sound effect lands on it, and the song's lyrics start, which tells the audience they are somewhere new.</figcaption></figure>
+</section>
+<footer>Clip and timeline breakdowns: Film Editing Pro.</footer>
+</main></body></html>
