@@ -13,12 +13,14 @@ const navLinks=items=>'<div class="jump">'+items.map(([id,label])=>'<a href="#'+
 const refs=arr=>pics(arr.map(([label,key],i)=>[key,(i+1)+' · '+label]),'thumbs')
 const gate=[['1045c9658ed7cadfaf.mp4','v01 · Watch Tobias in teal. Which side does he appear to be on?','g1-12'],['24a3ffb66033646f82.mp4','v03 · Watch his starting mark beside Celestia. Now follow his feet.','g3-12'],['e57a38725516afcc8f.mp4','v09 · The dialogue is tighter. Can you see Linney register his choice?','g9-12']]
 const pages=[
+['connect','Connect AI to Blender','Connect your AI assistant to Blender','Choose the route that fits your setup. Both start with the same quick test.',
+'Before we build anything, tell me whether you can inspect a live Blender session, run Blender locally on a saved file or only review what I share. Verify your access by reporting the active object and frame. Do not change the scene. If you cannot inspect it, tell me what I need to provide.',connect],
 ['script','Script','Whose scene is this?','Linney arrives at the academy expecting to fight for her place. The surprise is that someone she barely knows stands up for her.',
 'Read my scene. Name the viewpoint character, what they expect at the start and what changes by the end. Keep my dialogue intact. Mark each spoken line, voiceover and silent reaction separately. Give me a numbered recording list and the physical actions the audience must see. Wait for my approval before planning cameras.',
 ()=>section('The gate scene','An adapted excerpt from Episode 1. Read it aloud once, then read just the action.')+'<pre class="script">'+esc(examples.scene)+'</pre>'+section('Whose choice do we watch?','Tobias makes the choice. Linney feels the surprise. If we stay on his face while he speaks, we miss both his crossing and what it means to her.')+pics([['stillG-Eb','Tobias interrupts Celestia.'],['stillG-Fb','Linney hears an unexpected ally.']])],
 ['voices','Voices · ElevenLabs','Record the voices first','Listen without the picture. At what word would you turn to look at Tobias?',
-'Prepare my approved script for ElevenLabs. List the cue ID, character, exact spoken words and a separate performance note. Keep voiceover and dialogue distinct. After I provide the chosen takes, assemble a dialogue-only guide and a cue sheet at 24 fps. Measure the recordings. Preserve breaths and meaningful pauses. Flag clipped words. Export a WAV and state its start frame.',
-()=>audio('gate-dialogue.m4a','Gate v09 · sound only')+'<p>19.5 seconds from the gate rehearsal. Listen for the pause after Celestia’s name.</p>'+section('From a line to a performance')+'<ol><li>Audition each voice in <a href="https://elevenlabs.io/docs/overview/capabilities/text-to-speech">ElevenLabs</a>. Try the same line twice with different intentions. Keep the voice choice consistent across scenes.</li><li>Save each take by scene, speaker and cue. In Resolve, assemble a conversation. Let Linney have a beat to absorb the interruption.</li><li>Put the guide WAV in Blender’s Video Sequencer. Match the start frame and frame rate, then mark changes of speaker and reactions.</li></ol>'+details('Watch the same exchange with the picture',vid(...gate[2]))+section('Check the returned performance','The voice track sets the rhythm of the animatic. When a generated take returns with its own dialogue, check its mouth movements with its own audio first. The two performances can have different pauses.')+navLinks([['video/G-E','Compare the two G-E performances →']])],
+'Prepare my approved script for ElevenLabs. Keep original takes and export each selected line as its own numbered WAV, including voiceover. A shot may contain only part of a line. List the cue ID, character, exact spoken words and a separate performance note. Keep voiceover and dialogue distinct. After I provide the chosen takes, assemble a dialogue-only guide and a cue sheet at 24 fps. Measure the recordings. Preserve breaths and meaningful pauses. Flag clipped words. Export a WAV and state its start frame.',
+voiceLesson],
 ['visuals','Set comps & visuals','Which parts of the reference belong in our set?','One photo can tell us how the roof is built. Another can tell us how small a student should look under it.',
 'Sort my visual references into architecture, human scale, materials, light and season. Identify the details to borrow from each reference and the details to leave out. Separate photographs, film comparisons and AI concepts. Give me one design brief, the missing reverse views and a list of unresolved choices. Do not generate yet.',visuals],
 ['set','Build the 3D set','Build a set the actors can walk through','Follow the same route from the road, through the gate and across the court. Check the view in both directions.',
@@ -38,6 +40,34 @@ const pages=[
 'Prepare one still-image folder per approved shot. Include the exact Blender frame, empty geometry, correct directional plate, character and costume references, props, magic and lens examples. Label the role of every reference in upload order. Preserve body direction and eyelines. Write a 4K image prompt and show me a contact sheet for approval. Do not submit a render.',()=>packets(false)],
 ['video','Create video asset folders','From the still to the performance','Compare the guide and returned take separately. Start with Tobias in G-E. Does the pause after Celestia’s name still fit the edit?',
 'Build one video folder per approved shot with the final first frame, Blender motion preview, character sheets, prop references, guide WAV, cue sheet and performance prompt. Identify who speaks and who only listens. Keep voiceover off the lips. Preserve native picture and sound together on returned takes. Check lip sync, eyeline, action and handles against the playblast. Report differences before queuing or editing.',()=>packets(true)]]
+function connect(){
+return '<p>Install <a href="https://www.blender.org/download/">Blender</a> and open a new General scene. Select the cube, press F2 and name it <b>GateTest</b>. Set the frame to <b>37</b>. Save as <b>WorkshopTest.blend</b> in a new Workshop folder.</p>'+
+'<div class="pair routes"><div><small>Option 1 · Live scene</small><h3>Higgsfield Bridge</h3><p>Use this when you want the assistant to see changes in the Blender window as you work.</p><a href="#connect/live">Set up the Bridge ↓</a></div><div><small>Option 2 · Saved file</small><h3>Without Higgsfield</h3><p>Work from a saved .blend file with a local assistant, or run the supplied script inside Blender yourself.</p><a href="#connect/local">Use Blender Python ↓</a></div></div>'+
+'<div id="live">'+section('01 · Higgsfield Bridge')+
+'<ol><li>On Mac or Windows, use Blender 5.1 or later. Download the <a href="https://higgsfield.ai/plugins/blender">Higgsfield add-on</a> and leave the ZIP intact.</li><li>In Blender, go to <b>Edit → Preferences → Add-ons</b>. Open the top-right menu, choose <b>Install from Disk</b>, select the ZIP and enable Higgsfield. Sign in from the viewport and leave Blender open.</li><li>In an AI client that supports remote MCP servers, add a custom connector named <b>Higgsfield Bridge</b>. Enter the URL below and complete sign-in. The standard Higgsfield generation connector handles a different job.</li></ol>'+
+copy('https://bridge.higgsfield.ai/mcp','Copy Bridge URL')+
+details('Codex CLI · optional setup','<p>If the codex command is installed, run the first command in Terminal. Complete sign-in when prompted. If authorization is still needed, run the second command. Open a new Codex session.</p>'+copy('codex mcp add higgsfield_bridge --url https://bridge.higgsfield.ai/mcp','Copy command')+copy('codex mcp login higgsfield_bridge','Copy command')+'<p>If Terminal cannot find codex, use a client with connector settings or use the saved-file option below.</p>')+
+'<h3>Test the live connection</h3>'+copy('Use Higgsfield Bridge to inspect my current Blender scene without changing it. Report the active object, scene name and current frame. If you cannot read them, stop and tell me what is unavailable.')+
+'<p>Look for <b>GateTest</b> at frame <b>37</b>. Move to a different frame without saving. Ask again without giving away the new number. A live connection should follow the change.</p><a href="https://higgsfield.ai/blog/higgsfield-blender-plugin">Higgsfield installation and Bridge guide ↗</a></div>'+
+'<div id="local">'+section('02 · Without Higgsfield','Blender includes Python. A local assistant such as Codex can launch Blender in the background and inspect a saved file. This route needs no bridge or MCP server.')+
+'<ol><li>Save the scene. <a href="./check_scene.py" download>Download check_scene.py</a> into the same Workshop folder as WorkshopTest.blend. Open the script in a text editor to review it.</li><li>Open Workshop in a local assistant with permission to read that folder and run Blender. Give it this prompt.</li></ol>'+
+copy('Inspect check_scene.py. If it only reports scene information, use the installed Blender executable to open WorkshopTest.blend in a separate background process with automatic scripts disabled. Run check_scene.py and show me the actual output. Leave my file and open Blender window untouched. Stop if you cannot run Blender.')+
+'<p>The report should include <b>GateTest</b> and frame <b>37</b>. Save again before each new check. For edits, ask for a versioned copy and a playblast to review.</p>'+
+details('Terminal commands for Mac and Windows','<p>Run from the Workshop folder. Adjust the Blender path to match your installation.</p><b>Mac · Terminal</b>'+copy('/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec WorkshopTest.blend --python-exit-code 1 --python check_scene.py','Copy Mac command')+'<p><b>Windows · PowerShell</b></p>'+copy('&amp; "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup --disable-autoexec WorkshopTest.blend --python-exit-code 1 --python check_scene.py'.replace('&amp;','&'),'Copy Windows command'))+
+details('Only have a chat window?','<p>In Blender, switch to <b>Scripting</b>. In the Text Editor choose <b>Open</b>, select check_scene.py, review it and click <b>Run Script</b>. Share a screenshot of the report with your assistant. You run each reviewed script yourself on this route.</p>'+copy('Read my scene report and screenshot. Give me one short Blender Python script to create a floor and doorway for a blocking test. Explain each change first. Do not save, delete objects or overwrite files. Tell me what to look for after I run it.'))+
+'<p><a href="https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html">Blender command-line reference ↗</a></p></div>'
+}
+function voiceLesson(){
+return section('01 · Keep a file for each line','We recorded the gate exchange together in ElevenLabs. We kept the original take and split the performance into editable cues. Across Episode 1, that gave us 91 numbered dialogue and voiceover WAVs.')+
+'<p>Source take &nbsp; <b>A1E01_S1_GATE_take1.wav</b></p>'+
+group([['E01v09_10_TOBIAS.wav','“Celestia, put the wand down. She’s just trying to get to the hall.”'],['E01v09_11_CELESTIA.wav','“Stay out of this, Tobias.”']].map(([file,line])=>'<div><b>'+file+'</b><p>'+line+'</p>'+audio('demo/'+file,file)+'</div>'),'pair routes')+
+section('02 · Build the conversation','Choose a consistent ElevenLabs voice for each character. Save the original takes. If a take contains several lines, split it at natural breaks and keep a little room at each end. Give every cue its own ID, speaker and take number. Mark inner thoughts as voiceover.')+
+'<p>In Resolve, adjust the gaps between the lines. Keep the pause where Linney realizes someone has taken her side. Export the approved guide and place it in Blender’s Video Sequencer at the correct start frame. Mark the turns and reactions at 24 fps.</p>'+
+audio('gate-dialogue.m4a','Gate v09 · edited conversation')+'<p>Gate v09 · 19.5 seconds from the rehearsal. Listen before you open the picture.</p>'+details('Watch the same exchange with blocking',vid(...gate[2]))+
+section('03 · Export a guide for each shot','One line can continue across several shots. G-E stays on Tobias for 46 frames, about 1.92 seconds. Then we cut to Linney listening. The shot folder contains only that window of the timed guide.')+
+audio('demo/G-E.m4a','G-E · shot guide')+'<p><b>G-E/dialogue.wav</b> · Compare this short excerpt with the complete Tobias line above. Keep the full line on the edit timeline. When a generated performance comes back, check its own audio against its lips before making a cut.</p>'+navLinks([['video/G-E','Watch the returned G-E take →']])
+}
+
 function visuals(){
  const houseRows=houses.map(([name,inputs])=>{
  const title=name.slice(6).replaceAll('_',' ').replace('MASTER','').replaceAll('-',' ')
@@ -45,8 +75,7 @@ function visuals(){
  const key=Object.keys(book).find(k=>book[k]===label)
  return key?img(key,label):'<div>'+esc(label)+'</div>'
  }).join(''))+'</div>'})
- const looks=(a,b)=>pics(Object.keys(book).filter(k=>k.startsWith('look')&&+k.slice(4)>=a&&+k.slice(4)<=b).map(k=>[k,'Lookbook · '+k.slice(4)]),'thumbs')
- return navLinks([['visuals/academy','Morrigan'],['visuals/house','Nantucket'],['visuals/listing','Listing photos'],['visuals/lookbook','Christmas lookbook']])+
+ return navLinks([['visuals/academy','Morrigan'],['visuals/house','Nantucket'],['visuals/listing','Listing photos']])+
  '<div id="academy">'+section('Morrigan Academy · the Great Hall','We liked the size of the crowd in the film comparison. Yale gave us the architecture. Keeping those decisions separate stopped the hall from becoming a replica.')+
  pics([['potter','Harry Potter · compare the height of the people to the doors and the width of the aisle.'],['yale','Yale Commons · look at the timber roof, tall side windows and hanging lights.']],'pair comp')+
  section('Our AI designs','Follow the arches and the direction of daylight from one view to the next.')+
@@ -55,16 +84,38 @@ function visuals(){
  pics([['listing03','Listing 03 · driveway and offset buildings'],['house-S01_EXT_N_compound-high_MASTER_v02','AI plate · the winter compound'],['listing17','Listing 17 · the entrance at dusk'],['house-S01_EXT_N_house-front_MASTER_v03','AI plate · revised front elevation'],['listing14','Listing 14 · sidelights and foyer'],['house-S01_EXT_N_door-close_MASTER_v02','AI plate · the front step']])+
  details('All '+houses.length+' AI house plates and their inputs',group(houseRows,'grid'))+'</div>'+
  '<div id="listing">'+section('Nantucket listing references','The Berkeley Avenue listing on Nantucket. Open any photo to compare the building, rooms, entrances and sightlines.')+
- pics(Object.keys(book).filter(k=>k.startsWith('listing')).map(k=>[k,'Berkeley · '+k.slice(-2)]),'thumbs')+'</div>'+
- '<div id="lookbook">'+section('Christmas lookbook','The house gave us the floor plan. The lookbook helped us choose snow, warm practical lights, decorations and the way faces read against them.')+
- details('Winter light and performance',looks(2,20))+details('Nantucket streets and exteriors',looks(21,59))+details('Interiors, parties and close-ups',looks(60,105))+'</div>'
+ pics(Object.keys(book).filter(k=>k.startsWith('listing')).map(k=>[k,'Berkeley · '+k.slice(-2)]),'thumbs')+'</div>'
+}
+const stages=[
+['Masses','Where can Linney walk?','The path enters through a real opening. We can already see where the hall sits beyond the gate.','Block the main volumes in meters. Cut a walkable arch all the way through the gatehouse. Place the hall at the far end of the route. Leave the walls plain. Show me an overhead and a view at walking height.'],
+['Rooflines','What tells us the size of the school?','Side buildings now enclose the court. The changing roof heights separate the foreground from the buildings behind it.','Add the buildings on either side and the distant roofline. Keep the gate opening and camera fixed. Show the silhouette against the sky before adding any windows.'],
+['Towers','How do we find the entrance?','Two vertical shafts frame the gate. The projecting central bay makes the entrance readable from the road.','Frame the passage with two towers and the central bay. Leave the windows simple. Show me a figure at the threshold so I can judge the scale.'],
+['Windows','What makes the building feel inhabited?','Look at how the window rows establish floors. The upper tower shapes change the silhouette.','Establish floor heights with repeated window bays. Add the top sections of the towers. Check that windows align from the front and from an oblique angle.'],
+['Stonework','Which details survive the camera move?','Look along the ground floor. The repeated cloister arches, slender columns and recessed stone trim break up the flat walls.','Add the open galleries, recessed portals, stone ribs and tracery visible in the approved view. Keep the arch clear. Show the same frame before and after the detail pass.'],
+['Grounds','Can the camera still see the entrance?','Trees frame the gate. Check the approach again because a canopy can hide the building or the crow as the camera comes down.','Add the autumn trees in a separate collection. Check the crow perch, reveal and landing. Flag obstructions before changing the blocking or the camera. Return an empty geometry frame for the plate.']
+]
+function updateStage(i){
+ const [name,q,why,task]=stages[i]
+ document.querySelectorAll('#stageTabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ $('#stageView').innerHTML=img('stage'+(i+1),(i+1)+' / 6 · '+name,'full')+'<div aria-live="polite"><h3>'+q+'</h3><p>'+why+'</p>'+details('Prompt for this pass',copy(task))+'</div>'
 }
 function buildSet(){
-return details('Before building · connect Blender to your AI assistant','<p>Install <a href="https://www.blender.org/download/">Blender</a>. Save a test scene. Use a local assistant that can run Blender Python in your project folder or a live connector such as <a href="https://higgsfield.ai/plugins/blender">Higgsfield Bridge</a>. Rename the cube. A live bridge should see the change immediately. A file-based assistant needs a new save.</p>'+copy('Read only. Report my open Blender scene, object names and frame. Tell me whether you checked a live scene or a saved file. If you cannot access Blender, give me a short Python script to run in Blender and tell me what output to share.'))+
-section('01 · Start with masses','Find the arch and the walking route on the plan. At this stage the shapes only need to tell us where a person fits.')+pics([['plan','First campus plan'],['old23','Early arch test'],['old32','The route across the campus']],'trio tall')+
-section('02 · Walk the gate','A facade can look convincing straight on. Walk underneath it to find out whether the passage has depth.')+pics([['setApproach','Approach'],['setPassage','Under the arch'],['setReverse','Reverse from the court']],'trio')+
-section('03 · Compare the same camera before and after','Watch the roofline, window recesses, gate towers and the stone piers. The route stays fixed as the architecture develops.')+['Campus','Gate','Facade','Court','Hall'].map(k=>pics([['before'+k,k+' · simpler geometry'],['after'+k,k+' · revised geometry']])).join('')+
-section('04 · Test both thresholds')+pics([['gateframe','The gate from walking height'],['hallframe','The open hall doors with depth beyond']])
+return section('Build the gate in six passes','Select a layer to see what it adds. These teaching views use one fixed camera and the saved Morrigan model. We switched collections on in stages to make the changes easy to see.')+
+'<div id="stageTabs" role="group" aria-label="Construction pass">'+stages.map(([n],i)=>'<button data-pass="'+i+'">'+(i+1)+' · '+n+'</button>').join('')+'</div><div id="stageView"></div>'+
+section('From the original production files','The aerial answers one question. Can we get from the road to the Great Hall? The first-person view answers another. Can we actually see the route?')+
+pics([['plan','The plan · trace the route from the gate to the hall.'],['set-check_aerial','Early aerial · compare the two courts and the size of the buildings.']],'pair comp')+
+section('01 · Get the camera through the arch','The first wide angle landed inside a wall. Compare the same frame number across three saved camera tests. Before dressing a set, check where the lens can fit.')+
+pics([['set-v1COV_A1_wide__0500','First test · the wall fills the frame.'],['set-v1fix2_COV_A1_wide__0500','Revised position · the arch becomes visible.'],['set-v2COV_A1_wide__0500','Next setup · check the figures in the opening.']],'trio tall')+
+details('Prompt for the camera test',copy('Keep the actor marks fixed. Render the gate wide at frame 500. If the wall blocks the lens, move the camera into clear space and render the same frame again. Show the overhead with the camera position marked.'))+
+section('02 · Walk through and look back','Check the passage from both sides before choosing where the students stand.')+
+pics([['setApproach','Approaching the gate'],['setPassage','Beneath the arch'],['setReverse','Reverse from the courtyard']],'trio')+
+section('03 · Compare against the reference','The question changed from “Can we walk through it?” to “Does this feel like our academy?” Look at the window above the hall doors and the stonework at ground level.')+
+pics([['setref1','Gatehouse · design reference'],['setref2','Courtyard · design reference']])+
+['Gate','Court','Hall'].map(k=>pics([['before'+k,k+' · simpler geometry'],['after'+k,k+' · revised geometry']])).join('')+
+section('04 · Check the moving camera','A front elevation hides problems that only show up in motion. Use the same frame on both passes to judge how much of the architecture the shot actually sees.')+
+pics([['set-baseM02-0215','M02 frame 215 · early geometry'],['set-detailM02-0215','Frame 215 · revised skyline'],['set-baseM02-0312','M02 frame 312 · early approach'],['set-detailM02-0312','Frame 312 · revised galleries']])+
+details('Prompt for the moving camera',copy('Render identical frames from the earlier and revised campus with the original camera and lens. Compare the silhouette, ground-floor arches and depth behind the gate. Flag anything that changes screen direction.'))+
+section('05 · Save the empty views','Before adding actors, save the two viewpoints that need more depth than a flat wall can give us.')+pics([['gateframe','Looking through the gate'],['hallframe','Open hall doors with the room beyond']])
 }
 function actors(){
 return section('01 · Cast the foreground','Linney carries the case in her left hand. Celestia owns the doorway. Tobias begins close enough to look like her ally.')+
@@ -108,7 +159,7 @@ function packets(video){
 }
 function home(){
  const flow=(start,end,cls='')=>'<div class="flow '+cls+'">'+pages.slice(start,end).map(([id,label],i)=>'<a class="bubble" href="#'+id+'"><span>'+(cls?String.fromCharCode(65+i):String(i+1).padStart(2,'0'))+'</span>'+label+'</a>').join('')+'</div>'
- return '<div class="home"><h1>Prework <i>/ Before you begin</i></h1>'+flow(0,3,'pre')+'<h2>The Blender Method</h2>'+flow(3,11)+'</div>'
+ return '<div class="home"><h1>Prework <i>/ Before you begin</i></h1>'+flow(0,4,'pre')+'<h2>The Blender Method</h2>'+flow(4,12)+'</div>'
 }
 let route,idx,images=[],imageIndex
 function filter(){
@@ -130,7 +181,8 @@ function render(){
  const prev=pages[idx-1],next=pages[idx+1]
  const back=prev?'<a href="#'+prev[0]+'">← '+prev[1]+'</a>':'<a href="#home">← All steps</a>'
  const ahead=next?'<a href="#'+next[0]+'">'+next[1]+' →</a>':'<a href="#home">All steps →</a>'
- app.innerHTML='<div class="bar">'+back+'<span class="tag">'+(idx<3?'Prework '+String.fromCharCode(65+idx):'Step '+(idx-2)+' / 8')+'</span>'+ahead+'</div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+details('Student prompt · '+label,copy(task),'prompt')+body()+'<footer>'+back+ahead+'</footer>'
+ app.innerHTML='<div class="bar">'+back+'<span class="tag">'+(idx<4?'Prework '+String.fromCharCode(65+idx):'Step '+(idx-3)+' / 8')+'</span>'+ahead+'</div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+details('Student prompt · '+label,copy(task),'prompt')+body()+'<footer>'+back+ahead+'</footer>'
+ if(id==='set')updateStage(0)
  if($('#search'))$('#search').oninput=filter
  }
  scrollTo(0,0)
@@ -149,14 +201,15 @@ document.addEventListener('play',e=>document.querySelectorAll('audio,video').for
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,a');if(!b)return
  if(b.matches('.copy')){
-  const pre=b.previousElementSibling
+  if(!b.dataset.label)b.dataset.label=b.textContent;const pre=b.previousElementSibling
   try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Text selected · press ⌘C or Ctrl+C'}
-  setTimeout(()=>b.textContent='Copy prompt',2200)
+  setTimeout(()=>b.textContent=b.dataset.label,2200)
  }
  if(b.matches('.zoom')){
  document.querySelectorAll('audio,video').forEach(v=>v.pause())
  images=[...b.closest('figure').parentElement.querySelectorAll('.zoom img')].filter(x=>x.getClientRects().length);show(images.indexOf(b.querySelector('img')))
  }
+ if(b.hasAttribute('data-pass'))updateStage(+b.dataset.pass)
  if(b.dataset.group){$('.filters .active').classList.remove('active');b.classList.add('active');filter();$('.filters').scrollIntoView()}
  if(b.matches('a')&&b.hash===location.hash){e.preventDefault();render()}
 })
