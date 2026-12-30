@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#viewer')
 const {shots,masters,plates,houses,book}=examples
+const shotLabels={Master:'Master Shot',Crane:'Crane Shot',Faces:'Close-ups & Reactions'}
+for(const x of masters)x.subject=shotLabels[x.subject]||x.subject
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const section=(title,description='')=>'<h2>'+title+'</h2>'+(description?'<p>'+description+'</p>':'')
 const details=(title,body,cl='')=>'<details class="'+cl+'"><summary>'+esc(title)+'</summary>'+body+'</details>'
@@ -32,8 +34,8 @@ voiceLesson],
 ()=>section('01 · Follow the crow','The crow leaves the gargoyle, returns to the frame and draws us down to a small figure against a vast school.')+vid('crow','M02 · Revised Blender camera, v37 · 15 seconds','crow1')+details('Compare the generated crane move',vid('crowfinal','M02 · Generated result','setcrowA'))+section('02 · Come around the trio','Watch the moment the camera can see Linney’s face again. The turn lets us cross the line without losing our bearings.')+vid('swing','Academy gate · Blender crane v09','swing5')+section('03 · Walk and talk','Linney keeps pace. Nobody cuts between them. Look for the wave that gives her a reason to comment on how many people he knows.')+vid('walk','Courtyard to the hall · walking master v08','walk13')],
 ['close','Direct the close-ups','Cut to the person who feels it','Hold the master when the audience needs to see a choice. Cut closer when we need to see what that choice costs.',
 'Work from a copy of the approved master. Keep the dialogue, actor marks and original camera. Add separate cameras for speakers, listeners and the two-shot. Use the rule of thirds, matching eyelines and clear angle changes. Keep a shoulder and hair in the foreground for over-the-shoulder shots. Return to the master before Tobias crosses. Cut the close-ups into the guide and show me a single synced preview.',closeups],
-['list','Create the shot list','Episode 1 shot list','Read down the list or jump to a shot. Every row includes a playable Blender excerpt and its first frame.',
-'Read my approved Blender masters and coverage edit. Preserve existing IDs. Export a shot list grouped by scene with ID, action, camera, source version, in frame, exclusive out frame, frame rate, first-frame still and matching playblast. Keep overlapping master handles separate from cut durations. Flag missing media and mismatched frame rates. Do not invent timecodes.',shotList],
+['list','Create the shot list','Episode 1 shot list','Read down the list or jump to a shot. The M clips show the master rehearsal. Planned coverage shows where we’d cut closer. The G and W clips show the individual camera angles.',
+'Read my approved Blender masters and coverage edit. Preserve existing IDs. Export a shot list grouped by scene with ID, action, shot type, specific coverage in cut order (framing, character and cue), source version, in frame, exclusive out frame, frame rate, first-frame still and matching playblast. Keep overlapping master handles separate from cut durations. Flag missing media and mismatched frame rates. Do not invent timecodes.',shotList],
 ['plates','Background plates','Which wall is behind the actor?','The camera determines the background. Compare each empty Blender view with the finished plate before placing a character.',
 'For the exterior approach, main court and inner court, render empty north, south, east and west views from the approved Blender geometry. Preserve camera height, lens, perspective and door positions. Use the masonry and canopy references for surface and season. Add closer views of the gate and the open hall. Show each geometry frame beside its clean plate and list the exact inputs in order.',platePage],
 ['image','Create image asset folders','Build the first finished frame','One folder per shot. The Blender frame controls the pose and camera. The other images supply the set, identity, costume, props and lens treatment.',
@@ -144,13 +146,76 @@ pics(shots.filter(x=>x.id.startsWith('G')).map(x=>[x.id,x.id+' · '+x.beat]),'gr
 const mf=id=>+id.slice(1)<2?'Opening':+id.slice(1)<9?'Gate':+id.slice(1)<17?'Walk':+id.slice(1)<40?'Hall':'Closing'
 const links=id=>'<div class="assetlinks">'+[['list','Shot'],['image','Image inputs'],['video','Video inputs']].filter(([p])=>p!==route).map(([p,label])=>'<a href="#'+p+'/'+id+'">'+label+' ↗</a>').join('')+'</div>'
 function searchable(data,buttons,html){
- return '<div class="filters"><input type="search" id="search" placeholder="Find a shot or character" aria-label="Find a shot or character">'+['All',...buttons].map((a,i)=>'<button class="'+(i?'':'active')+'" data-group="'+a+'">'+a+'</button>').join('')+'<span id="count">'+data.length+' shots</span></div><div id="results">'+data.map(x=>'<article id="'+x.id+'" data-cat="'+(x.id.startsWith('M')?mf(x.id):x.id.startsWith('W')?'Walk':'Gate')+'" data-text="'+esc([x.id,x.beat,x.subject].join(' ').toLowerCase())+'">'+html(x)+'</article>').join('')+'</div>'
+ return '<div class="filters"><input type="search" id="search" placeholder="Find a shot or character" aria-label="Find a shot or character">'+['All',...buttons].map((a,i)=>'<button class="'+(i?'':'active')+'" data-group="'+a+'">'+a+'</button>').join('')+'<span id="count">'+data.length+' shots</span></div><div id="results">'+data.map(x=>'<article id="'+x.id+'" data-cat="'+(x.id.startsWith('M')?mf(x.id):x.id.startsWith('W')?'Walk':'Gate')+'" data-text="'+esc([x.id,x.beat,x.subject,route==='list'?coverage[x.id]:''].join(' ').toLowerCase())+'">'+html(x)+'</article>').join('')+'</div>'
+}
+const coverage={
+ "M01": "Tight two-shot → OTS CU of Cassius → reverse CU of Linney → hold the two-shot before the crow.",
+ "M02": "Wide aerial reveal → descend toward Linney. Keep her small against the gatehouse.",
+ "M03": "Wide at the threshold → OTS past Celestia as Linney approaches → wide on the raised wand.",
+ "M04": "CU of Linney starting her challenge → reverse CU of Celestia on “way.” Hold for her refusal.",
+ "M05": "CU of Celestia delivering the insult → reverse CU of Linney listening, then answering.",
+ "M06": "OTS past Linney to Tobias → Linney reaction CU → wide for his crossing → tight two-shot of the new allies.",
+ "M07": "Celestia CU → medium of Winchester → wide for her exit → OTS on Tobias → Linney reaction CU.",
+ "M08": "Moving two-shot through the arch → frontal two-shot as Linney matches Tobias’s pace.",
+ "M09": "Walking two-shot → CU of Tobias explaining the wards → Linney CU for her sideways glance and question.",
+ "M10": "Full two-shot as Linney slows → CU of Linney asking about the test.",
+ "M11": "Medium two-shot to show the gap → Linney CU → reverse CU of Tobias reassuring her.",
+ "M12": "CU of Linney listening. Let Tobias finish speaking off camera.",
+ "M13": "Medium two-shot with both arms visible → insert of their linked arms → Linney reaction CU.",
+ "M14": "Continuous moving two-shot → wide reveal of the steps → swing around Tobias to favor Linney.",
+ "M15": "Medium two-shot at the steps → Tobias CU → reverse CU of Linney meeting his look.",
+ "M16": "Frontal two-shot → widen to a three-shot at the doors → Kyra CU on Linney’s eyeline.",
+ "M17": "Moving three-shot with Kyra leading → wide showing both groups and the space between them.",
+ "M18": "Wide of the heirs → Linney CU → Cassius reverse CU → insert of silver in Linney’s hand.",
+ "M19": "Cassius CU → Vivienne CU following his gaze → Linney CU. Keep Kyra speaking off camera.",
+ "M20": "Wide across the hall → medium single of Winchester as he addresses the room.",
+ "M21": "Medium on Winchester → wide back to the students → Vivienne reaction CU before she moves.",
+ "M22": "Wide tracking Vivienne’s crossing → medium of Linney flanked by her friends → Linney CU.",
+ "M23": "OTS on Vivienne → reverse CU of Linney listening → Tobias CU → Vivienne CU on her reply.",
+ "M24": "Vivienne CU for the accusation → hold Linney’s reaction CU through the end of the line.",
+ "M25": "Linney CU defending Tobias → reverse CU of Vivienne catching the glance.",
+ "M26": "OTS past Linney to Vivienne → Linney CU. Hold the change in her expression before the shield.",
+ "M27": "Wide two-shot for the shield → Cassius reaction CU. Keep him with the heirs.",
+ "M28": "Linney CU holding firm → Vivienne CU as her fangs show → Cassius CU as he decides to move.",
+ "M29": "Wide for Cassius’s approach → three-shot as Vivienne backs off → low OTS toward Cassius from Linney’s height.",
+ "M30": "Medium two-shot as he starts to leave → Cassius CU on the stop → reverse CU of Linney.",
+ "M31": "Linney CU looking up → Cassius CU looking down. Hold his surprise.",
+ "M32": "Linney CU as she pushes back → Cassius reaction CU before her line ends.",
+ "M33": "Tight two-shot → alternating CUs on the family reference. Optional witness CU if it adds pressure.",
+ "M34": "Linney CU holding his gaze → Cassius CU as he takes it in.",
+ "M35": "Cassius CU on the question → Linney CU on her answer. Match the opposing eyelines.",
+ "M36": "Tight two-shot as he closes the gap → Cassius ECU → Linney ECU. Hold each look an extra second.",
+ "M37": "Hold Linney’s ECU → medium two-shot as they step apart for the Warden’s Circle offer → Linney reaction CU.",
+ "M38": "Wide on Linney leaving with her friends → medium of Cassius and Dorian → hold Cassius in CU.",
+ "M39": "Wide group shot for the heirs regrouping. Keep everyone in frame until they exit together.",
+ "M40": "Wide from inside the room → medium two-shot at the door → Linney CU → Tobias’s answering nod in CU.",
+ "M41": "Linney CU looking down → insert of the photograph → return to Linney’s CU.",
+ "M42": "Medium on Linney reaching → insert of the seal → wide of the corridor through the fade.",
+ "G-A": "OTS past Celestia. Linney walks from a distant full figure into a CU.",
+ "G-B": "CU of Linney facing right. Cut away before the last word.",
+ "G-C": "Reverse CU of Celestia facing left. Hold from listening into her reply.",
+ "G-D": "CU of Linney looking right through the edge of the shield.",
+ "G-E": "OTS CU of Tobias over Linney’s right shoulder, with the shield in the foreground.",
+ "G-F": "Reaction CU of Linney shifting her attention to Tobias.",
+ "G-G": "CU of Celestia turning her eyes toward Winchester.",
+ "G-H": "OTS CU of Tobias past Linney’s hair and shoulder.",
+ "G-I": "Reaction CU of Linney taking in the welcome.",
+ "G-J": "CU of Linney listening. Stay on her as she gives her name.",
+ "W01": "CU of Linney looking left with the edge of Tobias’s shoulder in frame.",
+ "W02": "CU of Linney on the right with the gate behind her.",
+ "W03": "CU of Linney facing left as she talks about passing the test.",
+ "W04": "Reverse CU of Tobias on the left, looking right.",
+ "W05": "CU of Linney on the right. Hold the hesitation before her apology.",
+ "W06": "CU of Linney returning her gaze to Tobias.",
+ "W07": "Profile CU of Tobias facing right, with looking room ahead of him.",
+ "W08": "CU of Linney looking left. Keep the shot through “I am planning to.”",
+ "W09": "Reaction CU of Linney scanning side to side at eye level before Tobias asks who she’s looking for."
 }
 function shotList(){
- return '<p><b>M01–M42</b> &nbsp; The original episode master plan, cut from the v41 screening with the position map. Adjacent windows overlap. <b>G-A–G-J</b> and <b>W01–W09</b> are the later gate and walk close-ups on the v35 edit clock. Timecodes read minutes, seconds and frames at 24 fps.</p>'+navLinks([['list/M01','Master plan'],['list/M17','Great Hall'],['list/G-A','Gate close-ups'],['list/W01','Walk close-ups']])+
+ return '<p class="shotKey"><b>CU</b> Close-up &nbsp; · &nbsp; <b>ECU</b> Extreme close-up &nbsp; · &nbsp; <b>OTS</b> Over the shoulder &nbsp; · &nbsp; <b>→</b> Next framing</p><p><b>M01–M42</b> &nbsp; The original episode master plan, cut from the v41 screening with the position map. Adjacent windows overlap. <b>G-A–G-J</b> and <b>W01–W09</b> are the later gate and walk close-ups on the v35 edit clock. Timecodes read minutes, seconds and frames at 24 fps.</p>'+navLinks([['list/M01','Master plan'],['list/M17','Great Hall'],['list/G-A','Gate close-ups'],['list/W01','Walk close-ups']])+
  searchable([...masters,...shots],['Opening','Gate','Walk','Hall','Closing'],x=>{
  const isM=x.id[0]==='M'
- return '<div class="shot"><div><small>'+x.id+' &nbsp; · &nbsp; '+(isM?'Master plan':x.lens+' mm')+'</small><h3>'+esc(x.subject)+'</h3><p>'+esc(x.beat)+'</p><small>'+x.cue+' · '+x.frames+' frames</small>'+(isM?details('Coverage note','<p>'+esc(x.detail)+'</p>'):links(x.id))+'</div>'+vid(x.id,'Blender playblast',x.id,'')+img(x.id,'First frame · '+x.id)+'</div>'})
+ return '<div class="shot"><div><small>'+x.id+' &nbsp; · &nbsp; '+(isM?'Master plan':x.lens+' mm')+'</small><h3>'+esc(x.subject)+'</h3><p>'+esc(x.beat)+'</p><p class="coverage"><strong>'+(isM?'Planned coverage':'Coverage')+'</strong>'+esc(coverage[x.id])+'</p><small>'+x.cue+' · '+x.frames+' frames</small>'+(isM?details('Editing note','<p>'+esc(x.detail)+'</p>'):links(x.id))+'</div>'+vid(x.id,'Blender playblast',x.id,'')+img(x.id,'First frame · '+x.id)+'</div>'})
 }
 function platePage(){
  const titles={Approach:'Outside the gate',Court:'Main courtyard',Inner:'Inner courtyard',Threshold:'Closer views'}

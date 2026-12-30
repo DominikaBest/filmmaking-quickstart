@@ -53,3 +53,6 @@ header{padding:10px 12px}.mark{display:none}.logo{font-size:18px}nav{gap:10px;fo
 }
 #stageView video{display:block;width:100%;aspect-ratio:16/9}
 .flow .bubble:last-of-type:after{content:none!important}
+
+.shot .coverage,.shotKey{background:#e4ece5;color:#183f39;padding:10px 13px;border-radius:7px;line-height:1.45;font-size:16px}
+.coverage strong{display:block;font-size:13px;letter-spacing:.04em;margin-bottom:4px}
