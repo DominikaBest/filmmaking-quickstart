@@ -25,7 +25,7 @@ voiceLesson],
 'Sort my visual references into architecture, human scale, materials, light and season. Identify the details to borrow from each reference and the details to leave out. Separate photographs, film comparisons and AI concepts. Give me one design brief, the missing reverse views and a list of unresolved choices. Do not generate yet.',visuals],
 ['set','Build the 3D set','Build a set the actors can walk through','Follow the same route from the road, through the gate and across the court. Check the view in both directions.',
 'Inspect the approved set references. In Blender, use meters. Start with a floor plan and a human figure. Block the masses, entrances and traversable route. Give me eye-level views from the approach, threshold and reverse, plus an overhead. Save a version. After approval add piers, arches, recesses, trees and door depth without moving camera marks. Render matched before and after frames.',buildSet],
-['actors','Block the scene with actors','When does Tobias choose a side?','Keep one camera wide enough to see all three actors. If we can follow the entire exchange from there, that camera may become our master.',
+['actors','Block the scene with actors','From three blobs to a moving crowd','Who is on Linney’s side? Watch where Tobias stands before you hear what he says.',
 'Use the approved set, character sheets and dialogue WAV. Place clothed actors with hands, feet and correct proportions. Show me their starting positions before animation. Start Tobias beside Celestia. During her warning he crosses to Linney. Give Linney a surprised look. Add Winchester and two students inside the court, then small moving groups. Keep the path clear. Make one continuous master playblast with dialogue, a frame counter and an overhead view. Stop for notes.',actors],
 ['master','Create the master shot','What motivates the camera move?','First let the bird lead us to Linney. Then let the change in allegiance and the walk into the academy lead the camera.',
 'Keep our approved blocking and dialogue. Create a smooth, uninterrupted master camera in Blender. Specify a starting frame, a reason for the camera to move and where it settles. Ease the crane through the turn. Keep the actors walking naturally and protect eyelines. Render a numbered playblast with guide audio, plus the opening, midpoint and final frame. Flag any hidden action before adding cuts.',
@@ -94,10 +94,19 @@ const stages=[
 ['Stonework','Which details survive the camera move?','Look along the ground floor. The repeated cloister arches, slender columns and recessed stone trim break up the flat walls.','Add the open galleries, recessed portals, stone ribs and tracery visible in the approved view. Keep the arch clear. Show the same frame before and after the detail pass.'],
 ['Grounds','Can the camera still see the entrance?','Trees frame the gate. Check the approach again because a canopy can hide the building or the crow as the camera comes down.','Add the autumn trees in a separate collection. Check the crow perch, reveal and landing. Flag obstructions before changing the blocking or the camera. Return an empty geometry frame for the plate.']
 ]
+const castStages=[
+['Blobs','Who owns the doorway?','Linney is blue. Celestia stands in ivory across her path. Tobias, in teal, starts beside Celestia. Even three blobs can make Linney look outnumbered.','Place three upright ovals with heads and small noses for facing direction. Put Linney outside the gate, Celestia across her path and Tobias beside Celestia. Show the three full figures in one locked view. Save their floor marks.'],
+['Arms & legs','Can you read the gesture?','Look at the space between Linney’s raised arm and her body. Even with the magic hidden, you can see where she stops the threat. Check that both feet meet the ground.','Keep the camera and floor marks. Give each figure a torso, head and limbs with movable shoulders, elbows, hips and knees. Pose Linney raising her free hand. Show me the silhouette with costumes and effects hidden.'],
+['Costumes','Which hand is free?','The case occupies Linney’s left hand. Her right hand raises the shield. Check the wand, the cuffs and the way the hair frames each turn before moving the camera.','Match the character sheets for height, hair, robe shape and color. Attach the suitcase to Linney’s left hand and the wand to Celestia’s hand. Check the shield against Linney’s right palm. Render the same angle.'],
+['Witnesses','Who can see the confrontation?','Now look into the courtyard. The two students have their backs to us. Winchester faces them, so a turn of his head can tell us he has noticed Linney.','Frame the court from inside the arch. Arrange Winchester and two students in a triangle to the right. Keep Winchester’s face visible between them and leave the route through the gate clear.'],
+['Student groups','Where can Linney walk?','Follow the open path down the middle. We placed 19 students across the court, including the two with Winchester. The small groups leave enough room for Tobias to walk beside Linney.','Keep the witness triangle. Add pairs and trios at different depths in the courtyard. Face each student toward a partner. Keep the doorway clear. Show a still from the same position before animating anyone.'],
+['Movement','Who speaks and who listens?','Play the silent clip. Watch Winchester’s group on the right. At six seconds we move closer to another group. Watch how the students turn and leave at different times.','Give every group a task. Stagger the speaker’s gesture, the listener’s nod and the third student’s shift of weight. Send one group toward the hall in sequence. Render a locked wide and a closer playback so I can check the timing.']
+]
 function updateStage(i){
- const [name,q,why,task]=stages[i]
+ const cast=route==='actors'
+ const [name,q,why,task]=(cast?castStages:stages)[i]
  document.querySelectorAll('#stageTabs button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('#stageView').innerHTML=img('stage'+(i+1),(i+1)+' / 6 · '+name,'full')+'<div aria-live="polite"><h3>'+q+'</h3><p>'+why+'</p>'+details('Prompt for this pass',copy(task))+'</div>'
+ $('#stageView').innerHTML=(cast&&i===5?vid('actor-motion','6 / 6 · Courtyard movement · two silent excerpts','actor-5','full'):img((cast?'actor-':'stage')+(i+1),(i+1)+' / 6 · '+name,'full'))+'<div aria-live="polite"><h3>'+q+'</h3><p>'+why+'</p>'+details('Prompt for this pass',copy(task))+'</div>'
 }
 function buildSet(){
 return section('Build the gate in six passes','Select a layer to see what it adds. These teaching views use one fixed camera and the saved Morrigan model. We switched collections on in stages to make the changes easy to see.')+
@@ -118,7 +127,8 @@ details('Prompt for the moving camera',copy('Render identical frames from the ea
 section('05 · Save the empty views','Before adding actors, save the two viewpoints that need more depth than a flat wall can give us.')+pics([['gateframe','Looking through the gate'],['hallframe','Open hall doors with the room beyond']])
 }
 function actors(){
-return section('01 · Cast the foreground','Linney carries the case in her left hand. Celestia owns the doorway. Tobias begins close enough to look like her ally.')+
+return '<div id="stageTabs" role="group" aria-label="Actor pass">'+castStages.map(([n],i)=>'<button data-pass="'+i+'">'+(i+1)+' · '+n+'</button>').join('')+'</div><div id="stageView"></div><p><small>Teaching views rebuilt from the v35 gate scene. The first two simplify the finished actors. The movement clip uses the saved animation.</small></p>'+
+section('01 · Cast the foreground','Linney carries the case in her left hand. Celestia owns the doorway. Tobias begins close enough to look like her ally.')+
 pics([['ref-Linney','Linney · arrival costume'],['ref-Celestia','Celestia · wand hand'],['ref-Tobias','Tobias · school uniform']],'trio')+
 pics([['beforesize','Before the height correction'],['aftersize','After · check shoulders against the set']])+
 details('How tall are the actors?', '<p>We measured from the soles to the top of the head, excluding hair. In the gate file, Linney measures 1.62 m, Celestia 1.69 m, Tobias 1.79 m and Winchester 1.82 m. Check eye height before adjusting the camera.</p>'+pics([['ref-Winchester','Winchester · in conversation'],['ref-Students','Background students · separate clusters']]))+
@@ -158,7 +168,7 @@ function packets(video){
  })
 }
 function home(){
- const flow=(start,end,cls='')=>'<div class="flow '+cls+'">'+pages.slice(start,end).map(([id,label],i)=>'<a class="bubble" href="#'+id+'"><span>'+(cls?String.fromCharCode(65+i):String(i+1).padStart(2,'0'))+'</span>'+label+'</a>').join('')+'</div>'
+ const flow=(start,end,cls='')=>'<div class="flow '+cls+'">'+pages.slice(start,end).map(([id,label],i)=>'<a class="bubble" href="#'+id+'"><span>'+(cls?String.fromCharCode(65+i):String(i+1).padStart(2,'0'))+'</span>'+label+'</a>').join('')+'<i aria-hidden="true" class="turn"></i>'+(cls?'':'<i aria-hidden="true" class="turn extra"></i><i aria-hidden="true" class="turn extra last"></i>')+'</div>'
  return '<div class="home"><h1>Prework <i>/ Before you begin</i></h1>'+flow(0,4,'pre')+'<h2>The Blender Method</h2>'+flow(4,12)+'</div>'
 }
 let route,idx,images=[],imageIndex
@@ -182,7 +192,7 @@ function render(){
  const back=prev?'<a href="#'+prev[0]+'">← '+prev[1]+'</a>':'<a href="#home">← All steps</a>'
  const ahead=next?'<a href="#'+next[0]+'">'+next[1]+' →</a>':'<a href="#home">All steps →</a>'
  app.innerHTML='<div class="bar">'+back+'<span class="tag">'+(idx<4?'Prework '+String.fromCharCode(65+idx):'Step '+(idx-3)+' / 8')+'</span>'+ahead+'</div><h1>'+title+'</h1><p class="intro">'+lead+'</p>'+details('Student prompt · '+label,copy(task),'prompt')+body()+'<footer>'+back+ahead+'</footer>'
- if(id==='set')updateStage(0)
+ if(id==='set'||id==='actors')updateStage(0)
  if($('#search'))$('#search').oninput=filter
  }
  scrollTo(0,0)
